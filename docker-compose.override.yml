@@ -1,0 +1,6 @@
+services:
+  web:
+    volumes:
+      - ./hide-pro.sh:/usr/local/bin/hide-pro.sh:ro
+    entrypoint: [/usr/local/bin/hide-pro.sh]
+    command: [node, apps/web/server.js]
