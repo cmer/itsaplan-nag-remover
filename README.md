@@ -35,7 +35,7 @@ Nothing extra. Bump `VERSION` in `.env`, then `docker compose pull && docker com
 
 ## Gotchas
 
-- **CDN cache.** Next.js serves `/_next/static/*` as `immutable` for a year. If a CDN (e.g. Cloudflare) cached a CSS chunk *before* the patch was installed, purge that one URL once, then hard-refresh. Future releases have new chunk hashes, so they are cached already patched.
+- **CDN cache.** Next.js serves `/_next/static/*` as `immutable` for a year. If a CDN (e.g. Cloudflare) cached a CSS chunk *before* the patch was installed, purge that one URL once. Browsers that loaded the chunk before the patch also hold it as `immutable`, so even a hard refresh may keep the stale copy: clear the site's cached files in each such browser, or check in a private window. Future releases have new chunk hashes, so they are cached already patched.
 - **Upstream changes.** If the button reappears after an upgrade, upstream changed the link. Inspect the button, update the selector in `RULE` inside `hide-pro.sh`, and recreate `web`. Changing `RULE` alone doesn't repatch files that already carry the marker, but recreating the container starts from a clean image, so it does.
 - **Entrypoint/command drift.** The script assumes the image's entrypoint is `docker-entrypoint.sh` and its default command is `node apps/web/server.js`. If `web` fails to start after an upgrade, check `docker image inspect ghcr.io/croffasia/itsaplan-web:<VERSION>` for `Entrypoint`/`Cmd` and update `hide-pro.sh` and the override to match.
 - The path `/app/apps/web/.next/static` is the image's Next.js output directory. If upstream moves it, `find` matches nothing and the button shows again; update the path.
